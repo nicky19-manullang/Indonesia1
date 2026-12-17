@@ -5,6 +5,10 @@ Dari kondisi sekarang sampai deploy dan berkas pengumpulan. Estimasi jam adalah 
 ## Status saat ini
 - [x] PRD, data bersih (514 kab/kota x 2021-2025), skema + seed Supabase, koneksi React ke Supabase terbukti jalan
 - [x] GeoJSON geoBoundaries terunduh (519 fitur, hanya `shapeName`), belum dipetakan ke 514 daerah
+- [x] Peta dashboard: 514/514 daerah telah dipasangkan; GeoJSON untuk browser 2,77 MB, alias nama dicatat di skrip dan tabel pemetaan
+- [x] Dashboard MVP: ringkasan, peta, pencarian + zoom ke wilayah, filter, indeks berbobot, kuadran, ranking Top/Bottom 10, profil tren dan rekomendasi kontekstual, korelasi, insight, serta metodologi
+- [x] Dashboard mencoba membaca Supabase dan kembali ke snapshot lokal bila layanan tidak tersedia
+- [ ] Notebook acuan angka, QA responsif/manual, deploy, dan berkas pengumpulan masih perlu diselesaikan
 
 ## Tahap 0. Keputusan awal (paralel, 15 menit)
 Hal yang tidak bisa kita tentukan sendiri:
@@ -13,10 +17,10 @@ Hal yang tidak bisa kita tentukan sendiri:
 
 ## Tahap 1. Peta siap pakai (1-2 jam)
 Output: `data/clean/geo_mapping.csv` (shapeID ke region_id) dan `public/geo/kabkota.geojson` yang sudah membawa `region_id`.
-- [ ] Lampirkan `kabkota.geojson` (atau `names.txt`) agar dicocokkan dengan 514 daerah
-- [ ] Putuskan manual nama yang ambigu/tidak ada pasangannya (jangan ditebak)
-- [ ] Sisipkan `region_id` ke setiap fitur, cek: 514 daerah semua punya bentuk di peta
-- [ ] Cek ukuran file (target di bawah 3 MB, sederhanakan lagi bila perlu)
+- [x] Lampirkan `kabkota.geojson` agar dicocokkan dengan 514 daerah
+- [x] Putuskan manual nama yang berbeda ejaan: `Karang Asem` → `Karangasem`, `Mahakam Hulu` → `Mahakam Ulu`
+- [x] Sisipkan `region_id` ke setiap fitur, cek: 514 daerah semua punya bentuk di peta
+- [x] Cek ukuran file (hasil untuk dashboard 2,77 MB)
 
 Selesai bila: tidak ada daerah di data tanpa bentuk di peta, dan sebaliknya.
 
@@ -42,18 +46,18 @@ Output: aplikasi React dengan layout, routing, dan data dari Supabase.
 
 ## Tahap 4. Fitur inti (6-8 jam)
 Urutan sesuai nilai bagi juri:
-- [ ] **F1 Peta choropleth**: indikator P0 / PoU / Indeks, tooltip nilai + peringkat
-- [ ] **F2 Filter** tahun (2021-2025) dan provinsi
-- [ ] **F3 Slider bobot** indeks, peta dan ranking ikut berubah seketika
-- [ ] **F4 Scatter 4 kuadran**: klik titik membuka profil daerah
-- [ ] **F5 Ranking** Top/Bottom 10
-- [ ] **F6 Profil daerah**: tren 2021-2025 vs rata-rata provinsi dan nasional (tangani provinsi Papua baru yang kosong 2021-2023)
+- [x] **F1 Peta choropleth**: indikator P0 / PoU / Indeks, tooltip nilai + peringkat
+- [x] **F2 Filter** tahun (2021-2025) dan provinsi
+- [x] **F3 Slider bobot** indeks, peta dan ranking ikut berubah seketika
+- [x] **F4 Scatter 4 kuadran**: klik titik membuka profil daerah
+- [x] **F5 Ranking** Top/Bottom 10 menurut indikator terpilih
+- [x] **F6 Profil daerah**: tren 2021-2025 dibandingkan dengan rata-rata provinsi dan PoU nasional; nilai agregat yang kosong tetap kosong
 
 Selesai bila: syarat minimal guidebook terpenuhi (3+ visualisasi, 1+ interaktivitas).
 
 ## Tahap 5. Insight, rekomendasi, metodologi (2-3 jam)
-- [ ] **F7** panel insight dan rekomendasi dihitung dari data (bukan teks tulisan tangan)
-- [ ] **F8** halaman Metodologi dan Sumber, wajib memuat:
+- [x] **F7** panel insight dan rekomendasi dihitung dari data (bukan teks tulisan tangan)
+- [x] **F8** halaman Metodologi dan Sumber, wajib memuat:
   - definisi P0 dan PoU, rumus indeks, alasan bobot default
   - caveat: PoU adalah estimasi survei; nilai ekstrem di Papua apa adanya dari sumber; provinsi Papua baru kosong 2021-2023
   - sumber data (BPS/Bapanas), atribusi geoBoundaries (CC BY 4.0)

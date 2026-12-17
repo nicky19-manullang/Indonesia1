@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Indonesia Tumbuh</title>
+  <rect width="120" height="120" rx="25" fill="#050505"/>
+  <path d="M17 62 36 30c11-19 34-19 45 1l19 34" fill="none" stroke="#ff3037" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 101 44 57" fill="none" stroke="#ff3037" stroke-width="12" stroke-linecap="round"/>
+  <path d="M79 68 103 25M49 57l25 43c9 16 29 16 39-1l10-18" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

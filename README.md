@@ -1,32 +1,48 @@
-# React + TypeScript + Vite
+# PanganLens
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Dashboard eksplorasi data kemiskinan dan kerentanan pangan kabupaten/kota di Indonesia, 2021–2025.
 
-Currently, two official plugins are available:
+## Jalankan secara lokal
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Dashboard mencoba memuat `regions`, `indicators`, dan `province_year` dari Supabase jika `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` tersedia. Jika tidak tersedia atau jaringan/database gagal, dashboard otomatis memakai data bersih yang dibundel dari `data/clean/`. Supabase tidak wajib untuk menjalankan antarmuka.
+
+## Fitur
+
+- Peta choropleth untuk P0, PoU, dan indeks prioritas.
+- Pencarian daerah yang menyorot dan membawa peta ke lokasi pilihan.
+- Filter tahun dan provinsi, serta bobot indeks yang dapat diubah.
+- Kuadran, Top 10/Bottom 10, korelasi Pearson dan Spearman, serta profil tren daerah.
+- Deskripsi profil dan rekomendasi awal sesuai kuadran, dengan perubahan P0/PoU sejak 2021.
+- Insight dan rekomendasi yang dihitung ulang dari filter terpilih.
+- Metodologi, sumber indikator, lisensi geometri, dan deklarasi penggunaan AI.
+
+## Memperbarui data
+
+Letakkan CSV sumber terbaru di `data/raw/`, jalankan `python notebooks/clean_data.py`, kemudian bangun ulang data dashboard dengan:
+
+```bash
+python notebooks/build_dashboard_data.py
+python notebooks/build_dashboard_geo.py
+```
+
+Pencocokan geometri memeriksa semua 514 kode daerah. Alias nama `Karang Asem` dan `Mahakam Hulu` dicatat eksplisit dalam skrip peta. File GeoJSON hasil untuk dashboard ditulis ke `public/geo/kabkota-simplified.geojson`; tabel auditnya ada di `data/clean/geo_mapping.csv`.
+
+## Sumber dan atribusi
+
+- Indikator P0 dan PoU: tabel statistik [BPS](https://www.bps.go.id/).
+- Batas kabupaten/kota: [geoBoundaries](https://www.geoboundaries.org/), lisensi CC BY 4.0.
+- Peta dasar: © OpenStreetMap contributors.
+
+## Produksi
+
+```bash
+npm run build
+npm run preview
+```
+
+Sajikan folder `dist/` sebagai situs statis. Pastikan hosting mengaktifkan fallback SPA bila menambahkan URL halaman langsung.
